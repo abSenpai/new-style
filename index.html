@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Tags -->
+  <title>OrbitFlow | AI-Native Visual Workflow Orchestrator</title>
+  <meta name="description" content="Build, scale, and monitor complex API and LLM workflows in a visual glassmorphic canvas. OrbitFlow combines visual building with developer-first terminal CLI tooling.">
+  <meta name="keywords" content="workflow engine, SaaS, visual workflow builder, AI developer tools, orchestration, APIs, glassmorphism">
+  <meta name="author" content="OrbitFlow Tech Inc.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="OrbitFlow | AI-Native Visual Workflow Orchestrator">
+  <meta property="og:description" content="Build, scale, and monitor complex API and LLM workflows in a visual glassmorphic canvas.">
+  <meta property="og:type" content="website">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand" id="nav-logo">
+      <!-- Custom SVG Orbit Logo -->
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="url(#logo-grad)" stroke-width="3" />
+        <circle cx="16" cy="16" r="6" fill="url(#logo-grad-inner)" />
+        <circle cx="26" cy="10" r="3" fill="#06b6d4" />
+        <defs>
+          <linearGradient id="logo-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8b5cf6" />
+            <stop offset="1" stop-color="#06b6d4" />
+          </linearGradient>
+          <linearGradient id="logo-grad-inner" x1="10" y1="10" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ec4899" />
+            <stop offset="1" stop-color="#8b5cf6" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>OrbitFlow</span>
+    </a>
+    
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#sandbox">Sandbox</a></li>
+      <li><a href="#terminal">Terminal CLI</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    
+    <div class="nav-ctas">
+      <a href="#pricing" class="btn btn-secondary">Sign In</a>
+      <a href="#sandbox" class="btn btn-primary btn-glow">Deploy Free</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span></span> OrbitFlow 2.0 Is Live
+        </div>
+        <h1>
+          The <span class="gradient-text">AI-Native</span><br>
+          Workflow Engine
+        </h1>
+        <p>
+          Connect APIs, databases, and custom LLM agents inside a gorgeous visual playground. Designed for modern engineering teams who demand zero-infra scalability.
+        </p>
+        <div class="hero-actions">
+          <a href="#sandbox" class="btn btn-primary btn-glow">Launch Sandbox</a>
+          <a href="#terminal" class="btn btn-secondary">Explore CLI</a>
+        </div>
+        
+        <div class="hero-meta">
+          <div class="meta-item">
+            <!-- Checkmark SVG -->
+            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+            <span>99.99% SLA Uptime</span>
+          </div>
+          <div class="meta-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+            <span>SOC2 Type II Certified</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="glowing-globe"></div>
+        <div class="mock-window">
+          <div class="window-header">
+            <div class="window-controls">
+              <span class="window-dot dot-red"></span>
+              <span class="window-dot dot-yellow"></span>
+              <span class="window-dot dot-green"></span>
+            </div>
+            <div class="window-title">workflow.yaml</div>
+            <div style="width: 32px"></div>
+          </div>
+          <div class="window-body">
+            <div><span class="code-keyword">version</span>: <span class="code-string">"2.0"</span></div>
+            <div><span class="code-keyword">trigger</span>:</div>
+            <div>&nbsp;&nbsp;<span class="code-keyword">type</span>: <span class="code-string">webhook</span></div>
+            <div>&nbsp;&nbsp;<span class="code-keyword">path</span>: <span class="code-string">"/v1/payments"</span></div>
+            <div><span class="code-keyword">steps</span>:</div>
+            <div>&nbsp;&nbsp;- <span class="code-keyword">name</span>: <span class="code-variable">ai_analyzer</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">use</span>: <span class="code-string">"orbit/llm-agent@v1"</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span>:</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">prompt</span>: <span class="code-string">"Analyze transaction risk"</span></div>
+            <div>&nbsp;&nbsp;- <span class="code-keyword">name</span>: <span class="code-variable">stripe_check</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">use</span>: <span class="code-string">"stripe/charge-status"</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span>:</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">id</span>: <span class="code-variable">${steps.ai_analyzer.id}</span></div>
+            <div>&nbsp;&nbsp;- <span class="code-keyword">name</span>: <span class="code-variable">slack_notify</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">use</span>: <span class="code-string">"slack/post-message"</span></div>
+            <div class="code-comment">&nbsp;&nbsp;&nbsp;&nbsp;# Realtime channel posting</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">with</span>:</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">channel</span>: <span class="code-string">"#security-alerts"</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE PLAYGROUND -->
+  <section id="sandbox">
+    <div class="section-header">
+      <span class="section-subtitle">Live Engine Simulation</span>
+      <h2>Interactive Workflow Canvas</h2>
+      <p>Configure parameters on the right, click trigger, and watch the platform orchestrate the nodes with dynamic event pulses.</p>
+    </div>
+    
+    <div class="playground-container">
+      <!-- Visual Flow Canvas -->
+      <div class="glass-panel canvas-panel">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+          </div>
+          <div class="window-title">canvas_session_01</div>
+          <div style="width: 32px"></div>
+        </div>
+        
+        <div class="canvas-area" id="canvas-area">
+          <div class="flow-line">
+            <div class="flow-pulse" id="flow-pulse"></div>
+          </div>
+          
+          <!-- Node 1 -->
+          <div class="wf-node" id="node-webhook">
+            <div class="wf-status">✓</div>
+            <div class="wf-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </div>
+            <h4>Webhook</h4>
+            <p>Trigger Hook</p>
+          </div>
+          
+          <!-- Node 2 -->
+          <div class="wf-node" id="node-ai">
+            <div class="wf-status">✓</div>
+            <div class="wf-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h4>AI Analyzer</h4>
+            <p>LLM Prompting</p>
+          </div>
+          
+          <!-- Node 3 -->
+          <div class="wf-node" id="node-stripe">
+            <div class="wf-status">✓</div>
+            <div class="wf-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </div>
+            <h4>Stripe Check</h4>
+            <p>Risk Score</p>
+          </div>
+          
+          <!-- Node 4 -->
+          <div class="wf-node" id="node-slack">
+            <div class="wf-status">✓</div>
+            <div class="wf-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/><path d="M12 3v18"/></svg>
+            </div>
+            <h4>Slack Bot</h4>
+            <p>Channel Alert</p>
+          </div>
+        </div>
+        
+        <div class="wf-controls">
+          <div class="control-logs" id="engine-logs">System status: Idle. Awaiting execution trigger...</div>
+          <button class="btn btn-primary" id="btn-trigger-flow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Trigger Flow
+          </button>
+        </div>
+      </div>
+      
+      <!-- Configurations Sidebar -->
+      <div class="control-sidebar">
+        <div class="glass-panel flow-card">
+          <h3>Simulation Variables</h3>
+          <p>Modify local node configurations to observe output latency variances.</p>
+          
+          <div class="config-group">
+            <div class="config-item">
+              <span>Enable LLM Caching</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-llm-cache" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="config-item">
+              <span>Retry on Failure</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-retry">
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="config-item">
+              <span>Deep Security Audit</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="chk-deep-security">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="glass-panel flow-card">
+          <h3>Canvas Analytics</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+              <span style="color: var(--text-muted)">Average Node Latency</span>
+              <span style="color: var(--color-secondary); font-weight:600" id="stat-latency">140ms</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+              <span style="color: var(--text-muted)">Security Profile</span>
+              <span style="color: var(--color-pink); font-weight:600" id="stat-security">Standard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES BENTO GRID -->
+  <section id="features">
+    <div class="section-header">
+      <span class="section-subtitle">Hyper-Charged Features</span>
+      <h2>Designed for Developer Speed</h2>
+      <p>Skip repetitive backend scaffolding. OrbitFlow provides a highly production-ready environment right out of the box.</p>
+    </div>
+    
+    <div class="bento-grid">
+      <!-- Box 1 (Tall) -->
+      <div class="glass-panel bento-item bento-item-tall">
+        <div class="bento-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 18h.01"/><path d="M10 18h.01"/></svg>
+        </div>
+        <div class="bento-meta">
+          <h3>AI Co-Pilot Integrator</h3>
+          <p>Describe connections in plain English. The built-in neural generator will automatically write robust configuration blocks, mapping variables seamlessly across different third-party integrations.</p>
+        </div>
+        <div class="bento-visual">
+          <div class="mini-dash">
+            <div class="mini-row"><span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dark)">[prompt]</span></div>
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--color-secondary); background:rgba(0,0,0,0.4); padding:6px; border-radius:4px">"Notify slack on Stripe webhook"</div>
+            <div class="mini-row" style="margin-top:4px"><span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--color-success)">✔ Generated node configs successfully.</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Box 2 (Large) -->
+      <div class="glass-panel bento-item bento-item-large">
+        <div class="bento-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div class="bento-meta">
+          <h3>Infinite Parallel Execution</h3>
+          <p>OrbitFlow operates on highly decoupled cluster architecture. Run billions of parallel processes without complex thread locking, resource locks, or server configuration adjustments.</p>
+        </div>
+        <div class="bento-visual">
+          <div class="mini-node-network">
+            <div class="mini-circle"><span>WS</span></div>
+            <div style="width: 20px; border-top: 2px dashed rgba(255,255,255,0.1)"></div>
+            <div class="mini-circle pulse"><span>AI</span></div>
+            <div style="width: 20px; border-top: 2px dashed rgba(255,255,255,0.1)"></div>
+            <div class="mini-circle"><span>DB</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Box 3 -->
+      <div class="glass-panel bento-item">
+        <div class="bento-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div class="bento-meta">
+          <h3>Instant API Provisioning</h3>
+          <p>Deploy endpoints instantly. Receive full auto-generated documentation schemas.</p>
+        </div>
+      </div>
+      
+      <!-- Box 4 -->
+      <div class="glass-panel bento-item">
+        <div class="bento-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="bento-meta">
+          <h3>Military-Grade Vault</h3>
+          <p>All sensitive credentials and database connection tokens are highly encrypted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINAL COMMAND SIMULATOR -->
+  <section id="terminal">
+    <div class="terminal-grid">
+      <div class="terminal-desc">
+        <span class="section-subtitle">Developer Console</span>
+        <h2>Unified Command Interface</h2>
+        <p>
+          Configure and deploy local integration rules directly from your CLI. The SDK matches visual models step-for-step, keeping code and visual canvas in continuous sync.
+        </p>
+        
+        <div class="config-group" style="margin-top: 24px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn btn-secondary term-suggest" data-cmd="help">help</button>
+            <button class="btn btn-secondary term-suggest" data-cmd="deploy">orbit deploy</button>
+            <button class="btn btn-secondary term-suggest" data-cmd="status">orbit status</button>
+            <button class="btn btn-secondary term-suggest" data-cmd="logs">orbit logs</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Interactive Terminal -->
+      <div class="glass-panel terminal-cli">
+        <div class="window-header">
+          <div class="window-controls">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+          </div>
+          <div class="window-title">zsh - orbit CLI console</div>
+          <div style="width: 32px"></div>
+        </div>
+        
+        <div class="terminal-body" id="term-output">
+          <div class="term-row">
+            <span class="term-out">Welcome to OrbitFlow command system. Type 'help' to view options.</span>
+          </div>
+          
+          <div class="term-input-line">
+            <span class="term-prompt">orbit ~ %</span>
+            <input type="text" class="term-field" id="term-input" placeholder="Type command here..." autofocus autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING CALCULATOR -->
+  <section id="pricing">
+    <div class="pricing-header">
+      <span class="section-subtitle">Transparent Pricing</span>
+      <h2>Plans for Every Growth Scale</h2>
+      <p>Slide the volume control to calculate dynamic savings as node runs escalate.</p>
+    </div>
+    
+    <div class="glass-panel pricing-calculator">
+      <div class="calc-title">
+        <span>Target Monthly Volume:</span>
+        <span class="calc-value" id="calc-volume-display">10,000 runs</span>
+      </div>
+      <div class="slider-container">
+        <input type="range" class="range-slider" id="price-slider" min="1000" max="500000" step="5000" value="10000">
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-dark); margin-top:-15px">
+        Estimated monthly database traffic calculated dynamically below.
+      </div>
+    </div>
+    
+    <div class="pricing-grid">
+      <!-- Tier 1 -->
+      <div class="glass-panel pricing-card">
+        <div class="card-tier">Hobby</div>
+        <div class="card-price">$0<span>/ month</span></div>
+        <ul class="card-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Up to 1,000 monthly runs</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>3 active visual flows</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Standard logs retention (24h)</span>
+          </li>
+        </ul>
+        <a href="#sandbox" class="btn btn-secondary">Get Started</a>
+      </div>
+      
+      <!-- Tier 2 -->
+      <div class="glass-panel pricing-card premium">
+        <div class="card-tier">Growth</div>
+        <div class="card-price" id="growth-price-display">$29<span>/ month</span></div>
+        <ul class="card-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="growth-runs-display">Up to 10,000 monthly runs</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Unlimited visual flows</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>AI Co-Pilot Integrations enabled</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>30-day historical logging</span>
+          </li>
+        </ul>
+        <a href="#sandbox" class="btn btn-primary btn-glow">Deploy Growth</a>
+      </div>
+      
+      <!-- Tier 3 -->
+      <div class="glass-panel pricing-card">
+        <div class="card-tier">Enterprise</div>
+        <div class="card-price">Custom</div>
+        <ul class="card-features">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Unlimited volume scaled dynamically</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Dedicated custom hosting servers</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Custom SLA compliance guarantees</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Premium developer support desk</span>
+          </li>
+        </ul>
+        <a href="#pricing" class="btn btn-secondary">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION ACCORDION -->
+  <section id="faq">
+    <div class="section-header">
+      <span class="section-subtitle">Got Questions?</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Have questions about architecture limits, database storage encryption, or pricing transitions? We have answers.</p>
+    </div>
+    
+    <div class="faq-grid">
+      <!-- Question 1 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>What counts as a "run" in the pricing models?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            A run refers to a complete workflow trigger execution. Whether a workflow has 2 steps or 50 steps, as long as it starts from a single webhook, scheduler, or database trigger event, it calculates as exactly one run.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Question 2 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Can I host my secure integration nodes on private servers?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Yes. Enterprise tier users can run local cluster containers using our Kubernetes chart configs. This allows highly confidential databases to process entirely behind local firewalls.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Question 3 -->
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Does OrbitFlow require custom infrastructure management?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            No. OrbitFlow operates on a completely serverless structure by default. If your flow volume rises suddenly, our cloud cluster scales dynamically, charging only based on raw active runs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <a href="#" class="nav-brand" style="margin-bottom:10px">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:28px; height:28px">
+            <circle cx="16" cy="16" r="14" stroke="url(#logo-grad-footer)" stroke-width="3" />
+            <circle cx="16" cy="16" r="6" fill="url(#logo-grad-inner-footer)" />
+            <defs>
+              <linearGradient id="logo-grad-footer" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8b5cf6" />
+                <stop offset="1" stop-color="#06b6d4" />
+              </linearGradient>
+              <linearGradient id="logo-grad-inner-footer" x1="10" y1="10" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ec4899" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>OrbitFlow</span>
+        </a>
+        <p>Next-generation serverless visual workflow builder. Build, deploy, and scale complex APIs with AI visual speed.</p>
+        
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-link" aria-label="GitHub">🐙</a>
+          <a href="#" class="social-link" aria-label="Discord">💬</a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#sandbox">Visual Builder</a></li>
+          <li><a href="#terminal">Terminal CLI</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Community Forum</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Security & Compliance</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">GDPR & SOC2</a></li>
+          <li><a href="#">System Status</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© 2026 OrbitFlow Tech Inc. All rights reserved.</span>
+      <span>Designed with glassmorphic elements.</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
